@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vegu Labs — Verified clinical expertise, online</title>
+<meta name="description" content="Vegu Labs connects a verified network of EMTs and paramedics to organizations that need real-world clinical judgment online — from AI companies to law firms, schools, and global health." />
+
+<!-- Preconnect for icon CDN -->
+<link rel="preconnect" href="https://unpkg.com" crossorigin />
+
+<style>
+  :root {
+    --navy-900: #07142a;
+    --navy-800: #0b1f3a;
+    --navy-700: #102a4d;
+    --navy-600: #1c3a63;
+    --amber: #f5a524;
+    --amber-dark: #d98a0b;
+    --ink: #0b1f3a;
+    --slate: #4a5a72;
+    --slate-light: #7585a0;
+    --line: #e5e9f0;
+    --bg: #ffffff;
+    --bg-tint: #f7f9fc;
+    --bg-navy-tint: #f2f5fa;
+    --white: #ffffff;
+
+    --maxw: 1160px;
+    --radius: 14px;
+    --radius-lg: 20px;
+
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+
+    --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.06);
+    --shadow-md: 0 8px 28px rgba(11, 31, 58, 0.08);
+    --shadow-lg: 0 24px 60px rgba(11, 31, 58, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Typography ---------- */
+  h1, h2, h3 {
+    line-height: 1.08;
+    letter-spacing: -0.022em;
+    font-weight: 700;
+    color: var(--navy-800);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber-dark);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--amber);
+    display: inline-block;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding: 14px 26px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease, border-color .15s ease;
+    white-space: nowrap;
+  }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-primary {
+    background: var(--amber);
+    color: var(--navy-900);
+    box-shadow: 0 6px 18px rgba(245, 165, 36, 0.28);
+  }
+  .btn-primary:hover { background: var(--amber-dark); transform: translateY(-1px); }
+  .btn-navy {
+    background: var(--navy-800);
+    color: #fff;
+  }
+  .btn-navy:hover { background: var(--navy-700); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--navy-800);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--navy-600); background: var(--bg-tint); }
+  .btn-light {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border-color: rgba(255,255,255,0.22);
+  }
+  .btn-light:hover { background: rgba(255,255,255,0.16); }
+
+  /* ---------- Nav ---------- */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  header.nav.scrolled {
+    border-bottom-color: var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+    color: var(--navy-800);
+  }
+  .logo .mark {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--navy-800);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .logo .mark svg { width: 17px; height: 17px; color: var(--amber); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+  }
+  .nav-links a.link {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--slate);
+    transition: color .15s ease;
+  }
+  .nav-links a.link:hover { color: var(--navy-800); }
+  .nav-cta { display: flex; align-items: center; gap: 14px; }
+
+  .menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--navy-800);
+    padding: 6px;
+  }
+  .menu-btn svg { width: 26px; height: 26px; }
+
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 24px 22px;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a.link {
+    padding: 13px 4px;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--navy-800);
+    border-bottom: 1px solid var(--bg-tint);
+  }
+  .mobile-menu .btn { margin-top: 12px; justify-content: center; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 86px 0 76px;
+    background:
+      radial-gradient(900px 520px at 82% -8%, rgba(245,165,36,0.07), transparent 60%),
+      linear-gradient(180deg, #fff 0%, var(--bg-navy-tint) 100%);
+    overflow: hidden;
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(11,31,58,0.035) 1px, transparent 1px);
+    background-size: 100% 64px;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+            mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy-700);
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 7px 15px 7px 11px;
+    border-radius: 100px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 28px;
+  }
+  .hero-tag .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #19b36b;
+    box-shadow: 0 0 0 4px rgba(25,179,107,0.16);
+  }
+  .hero h1 {
+    font-size: clamp(2.55rem, 6.4vw, 4.6rem);
+    max-width: 17ch;
+    margin-bottom: 26px;
+  }
+  .hero h1 .accent {
+    color: var(--amber-dark);
+    position: relative;
+    white-space: nowrap;
+  }
+  .hero p.lede {
+    font-size: clamp(1.08rem, 2.2vw, 1.4rem);
+    color: var(--slate);
+    max-width: 56ch;
+    line-height: 1.5;
+    margin-bottom: 38px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .hero-actions .note {
+    font-size: 14px;
+    color: var(--slate-light);
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .hero-actions .note svg { width: 15px; height: 15px; color: var(--amber-dark); }
+
+  /* stat strip */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 64px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .stat {
+    padding: 26px 8px 24px;
+    text-align: left;
+  }
+  .stat + .stat { border-left: 1px solid var(--line); padding-left: 28px; }
+  .stat .num {
+    font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+    font-weight: 700;
+    color: var(--navy-800);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat .lbl { font-size: 14.5px; color: var(--slate); line-height: 1.35; }
+
+  /* ---------- Section scaffolding ---------- */
+  section { padding: 92px 0; }
+  .section-head { max-width: 60ch; margin-bottom: 54px; }
+  .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .section-head h2 {
+    font-size: clamp(2rem, 4.4vw, 3rem);
+    margin: 16px 0 18px;
+  }
+  .section-head p {
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    color: var(--slate);
+    line-height: 1.55;
+  }
+
+  /* ---------- Segments ---------- */
+  .segments { background: var(--bg-tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .seg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .seg-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 30px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .seg-card::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--amber);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+  }
+  .seg-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #d7deea; }
+  .seg-card:hover::before { transform: scaleX(1); }
+  .seg-icon {
+    width: 50px; height: 50px;
+    border-radius: 12px;
+    background: var(--bg-navy-tint);
+    border: 1px solid var(--line);
+    display: grid; place-items: center;
+    margin-bottom: 22px;
+    flex: none;
+  }
+  .seg-icon svg { width: 24px; height: 24px; color: var(--navy-700); }
+  .seg-card h3 {
+    font-size: 1.22rem;
+    margin-bottom: 11px;
+    letter-spacing: -0.015em;
+  }
+  .seg-card p {
+    font-size: 15.5px;
+    color: var(--slate);
+    line-height: 1.55;
+    margin-bottom: 18px;
+    flex: 1;
+  }
+  .seg-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+  .seg-tags span {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--navy-700);
+    background: var(--bg-navy-tint);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 7px;
+  }
+  .seg-card .seg-link {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--navy-800);
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: gap .15s ease;
+  }
+  .seg-card .seg-link svg { width: 16px; height: 16px; color: var(--amber-dark); }
+  .seg-card:hover .seg-link { gap: 10px; }
+
+  /* ---------- How it works ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    counter-reset: step;
+  }
+  .step {
+    position: relative;
+    padding-top: 16px;
+  }
+  .step .step-num {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--amber-dark);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .step .step-num::after {
+    content: "";
+    flex: 1; height: 1px; background: var(--line);
+  }
+  .step .step-ic {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: var(--navy-800);
+    display: grid; place-items: center;
+    margin-bottom: 20px;
+  }
+  .step .step-ic svg { width: 22px; height: 22px; color: var(--amber); }
+  .step h3 { font-size: 1.28rem; margin-bottom: 10px; }
+  .step p { color: var(--slate); font-size: 15.5px; line-height: 1.55; }
+
+  /* ---------- Trust ---------- */
+  .trust {
+    background:
+      radial-gradient(800px 460px at 88% 0%, rgba(245,165,36,0.10), transparent 55%),
+      linear-gradient(165deg, var(--navy-800), var(--navy-900));
+    color: #fff;
+    border-radius: 0;
+  }
+  .trust h2 { color: #fff; }
+  .trust .eyebrow { color: var(--amber); }
+  .trust .eyebrow::before { background: var(--amber); }
+  .trust-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .trust-layout p.intro {
+    color: rgba(255,255,255,0.72);
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    line-height: 1.6;
+    margin: 18px 0 28px;
+  }
+  .trust-list { display: grid; gap: 4px; }
+  .trust-feat {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: background .15s ease;
+  }
+  .trust-feat:hover { background: rgba(255,255,255,0.07); }
+  .trust-feat .ic {
+    width: 42px; height: 42px; flex: none;
+    border-radius: 10px;
+    background: rgba(245,165,36,0.14);
+    display: grid; place-items: center;
+  }
+  .trust-feat .ic svg { width: 21px; height: 21px; color: var(--amber); }
+  .trust-feat h4 { font-size: 1.05rem; color: #fff; margin-bottom: 5px; letter-spacing: -0.01em; }
+  .trust-feat p { font-size: 14.5px; color: rgba(255,255,255,0.66); line-height: 1.5; }
+
+  /* ---------- Final CTA ---------- */
+  .cta {
+    text-align: center;
+    background: var(--bg-tint);
+    border-top: 1px solid var(--line);
+  }
+  .cta .box {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .cta h2 { font-size: clamp(2.1rem, 4.6vw, 3.1rem); margin-bottom: 20px; }
+  .cta p { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--slate); margin-bottom: 34px; line-height: 1.55; }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .cta .email-line {
+    margin-top: 28px;
+    font-size: 15px;
+    color: var(--slate);
+  }
+  .cta .email-line a { color: var(--navy-800); font-weight: 600; border-bottom: 1.5px solid var(--amber); padding-bottom: 1px; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--navy-900);
+    color: rgba(255,255,255,0.62);
+    padding: 60px 0 40px;
+  }
+  .foot-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+  }
+  .foot-brand { max-width: 320px; }
+  .foot-brand .logo { color: #fff; margin-bottom: 16px; }
+  .foot-brand .logo .mark { background: rgba(255,255,255,0.1); }
+  .foot-brand p { font-size: 14.5px; line-height: 1.55; }
+  .foot-cols { display: flex; gap: 64px; flex-wrap: wrap; }
+  .foot-col h5 {
+    font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.45); margin-bottom: 16px; font-weight: 600;
+  }
+  .foot-col a, .foot-col span {
+    display: block;
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 11px;
+    transition: color .15s ease;
+  }
+  .foot-col a:hover { color: var(--amber); }
+  .foot-bottom {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding-top: 28px;
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 940px) {
+    .seg-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: 1fr; gap: 34px; }
+    .trust-layout { grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .nav-links { display: none; }
+    .nav-cta .btn:not(.menu-btn) { display: none; }
+    .menu-btn { display: inline-flex; }
+    section { padding: 64px 0; }
+    .hero { padding: 56px 0 60px; }
+    .seg-grid { grid-template-columns: 1fr; }
+    .stats { margin-top: 46px; }
+    .stat + .stat { padding-left: 8px; }
+    .stat { padding: 20px 6px; }
+    .stat .lbl { font-size: 13px; }
+    .section-head { margin-bottom: 40px; }
+    .wrap { padding: 0 20px; }
+  }
+  @media (max-width: 420px) {
+    .stats { grid-template-columns: 1fr; }
+    .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-left: 6px; }
+    .hero-actions .btn { width: 100%; justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo">
+      <span class="mark"><i data-lucide="activity"></i></span>
+      Vegu&nbsp;Labs
+    </a>
+    <nav class="nav-links">
+      <a class="link" href="#segments">Who we serve</a>
+      <a class="link" href="#how">How it works</a>
+      <a class="link" href="work-with-us.html">Work With Us</a>
+      <a class="link" href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="link" href="contact.html" style="font-weight:500;color:var(--slate)" id="signin-link">For clinicians</a>
+      <a class="btn btn-navy" href="contact.html">Get access <i data-lucide="arrow-right"></i></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="link" href="#segments">Who we serve</a>
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="work-with-us.html">Work With Us</a>
+    <a class="link" href="contact.html">Contact</a>
+    <a class="btn btn-navy" href="contact.html">Get access <i data-lucide="arrow-right"></i></a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="wrap">
+    <span class="hero-tag"><span class="dot"></span> A verified network of EMTs &amp; paramedics, online</span>
+    <h1>The world's most underutilized clinical expertise. <span class="accent">Now online.</span></h1>
+    <p class="lede">
+      Paramedics and EMTs see what almost no one else does — the first minutes of an emergency, in the real world, where decisions are made in seconds. Vegu Labs connects that verified clinical judgment to the organizations that need it.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#segments">See what we do <i data-lucide="arrow-down"></i></a>
+      <a class="btn btn-ghost" href="work-with-us.html">How engagement works</a>
+      <span class="note"><i data-lucide="shield-check"></i> Every clinician is verified before any engagement</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="num">6</div>
+        <div class="lbl">Distinct fields drawing on prehospital expertise</div>
+      </div>
+      <div class="stat">
+        <div class="num">100%</div>
+        <div class="lbl">Credentials verified before a single engagement begins</div>
+      </div>
+      <div class="stat">
+        <div class="num">Async&nbsp;+&nbsp;live</div>
+        <div class="lbl">Case reviews, calls, labeling, and coaching — on your terms</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SEGMENTS ===================== -->
+<section class="segments" id="segments">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Who we serve</span>
+      <h2>One network. Six fields that depend on what paramedics know.</h2>
+      <p>The same clinical instinct that runs a cardiac arrest at 3 a.m. can label a dataset, brief an investor, or coach a clinician across the world. Find the work that matches your problem.</p>
+    </div>
+
+    <div class="seg-grid">
+
+      <!-- 1 AI -->
+      <article class="seg-card reveal">
+        <div class="seg-icon"><i data-lucide="cpu"></i></div>
+        <h3>AI &amp; autonomous systems</h3>
+        <p>Label emergency-scene data, annotate first-responder vehicle behavior, and validate AI triage outputs — so models learn to read sirens, scenes, and emergencies the way a clinician does.</p>
+        <div class="seg-tags"><span>Autonomous vehicles</span><span>Clinical AI</span><span>911 AI</span></div>
+        <a class="seg-link" href="work-with-us.html#ai">Explore this work <i data-lucide="arrow-right"></i></a>
+      </article>
+
+      <!-- 2 Finance / Law -->
+      <article class="seg-card reveal">
+        <div class="seg-icon"><i data-lucide="scale"></i></div>
+        <h3>Law, hedge funds &amp; private equity</h3>
+        <p>Expert witnesses for ambulance and malpractice litigation, expert-network calls on EMS markets and prehospital trends, and due-diligence support from people who have worked inside these systems.</p>
+        <div class="seg-tags"><span>Expert witness</span><span>Expert networks</span><span>Diligence</span></div>
+        <a class="seg-link" href="work-with-us.html#finance">Explore this work <i data-lucide="arrow-right"></i></a>
+      </article>
+
+      <!-- 3 Schools -->
+      <article class="seg-card reveal">
+        <div class="seg-icon"><i data-lucide="graduation-cap"></i></div>
+        <h3>Medical &amp; nursing schools</h3>
+        <p>Standardized patients, live case narrators, and prehospital clinical coaches who bring the realities of the field into the classroom and the simulation lab.</p>
+        <div class="seg-tags"><span>Standardized patients</span><span>Case narration</span><span>Coaching</span></div>
+        <a class="seg-link" href="work-with-us.html#education">Explore this work <i data-lucide="arrow-right"></i></a>
+      </article>
+
+      <!-- 4 Insurance -->
+      <article class="seg-card reveal">
+        <div class="seg-icon"><i data-lucide="clipboard-check"></i></div>
+        <h3>Insurance &amp; malpractice adjusters</h3>
+        <p>Independent clinical case review: was the transport appropriate, was protocol followed, was a refusal to transport justified? Grounded answers from clinicians who have made those calls.</p>
+        <div class="seg-tags"><span>Transport review</span><span>Protocol audit</span><span>Refusal cases</span></div>
+        <a class="seg-link" href="work-with-us.html#insurance">Explore this work <i data-lucide="arrow-right"></i></a>
+      </article>
+
+      <!-- 5 Health tech -->
+      <article class="seg-card reveal">
+        <div class="seg-icon"><i data-lucide="monitor-smartphone"></i></div>
+        <h3>Health tech companies</h3>
+        <p>UX research panels, product feedback sessions, and usability testing for emergency clinical tools — tested by the people who would actually use them under pressure.</p>
+        <div class="seg-tags"><span>UX research</span><span>Product feedback</span><span>Usability</span></div>
+        <a class="seg-link" href="work-with-us.html#healthtech">Explore this work <i data-lucide="arrow-right"></i></a>
+      </article>
+
+      <!-- 6 Global health -->
+      <article class="seg-card reveal">
+        <div class="seg-icon"><i data-lucide="globe"></i></div>
+        <h3>Global health &amp; NGOs</h3>
+        <p>Remote prehospital clinical coaching and async case debriefs that help low-resource health systems strengthen emergency care — without anyone leaving the field.</p>
+        <div class="seg-tags"><span>Remote coaching</span><span>Case debriefs</span><span>Capacity building</span></div>
+        <a class="seg-link" href="work-with-us.html#global">Explore this work <i data-lucide="arrow-right"></i></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From your problem to the right clinician — in three steps.</h2>
+      <p>No procurement maze, no guesswork about credentials. Tell us what you need, and we route it to verified clinicians who have done the work.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">STEP 01</div>
+        <div class="step-ic"><i data-lucide="message-square-text"></i></div>
+        <h3>Tell us the problem</h3>
+        <p>Describe the engagement — a dataset to label, a case to review, a panel to staff, a market to understand. We scope it with you and confirm exactly what good looks like.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">STEP 02</div>
+        <div class="step-ic"><i data-lucide="user-check"></i></div>
+        <h3>We match verified clinicians</h3>
+        <p>We pair you with EMTs and paramedics whose certifications and field experience fit the work. Credentials are verified before anything begins — every time.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">STEP 03</div>
+        <div class="step-ic"><i data-lucide="check-check"></i></div>
+        <h3>Work gets done — online</h3>
+        <p>Async case reviews, live expert calls, data labeling, coaching sessions. Delivered remotely, on your timeline, with clinical judgment you can stand behind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRUST ===================== -->
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-layout">
+      <div>
+        <span class="eyebrow">Why it holds up</span>
+        <h2 style="font-size:clamp(2rem,4.4vw,3rem);margin:16px 0 0;">Expertise you can put your name next to.</h2>
+        <p class="intro">
+          The work organizations bring us — litigation, diligence, AI safety, clinical education — leaves no room for guesswork. Every engagement runs on verified clinicians and a clear standard of care.
+        </p>
+        <a class="btn btn-light" href="work-with-us.html">What verification looks like <i data-lucide="arrow-right"></i></a>
+      </div>
+
+      <div class="trust-list">
+        <div class="trust-feat">
+          <div class="ic"><i data-lucide="badge-check"></i></div>
+          <div>
+            <h4>Verified credentials</h4>
+            <p>Certification level and licensure are confirmed before any clinician touches your work — no exceptions.</p>
+          </div>
+        </div>
+        <div class="trust-feat">
+          <div class="ic"><i data-lucide="target"></i></div>
+          <div>
+            <h4>Matched to the work</h4>
+            <p>We route each engagement to clinicians whose real field experience fits the problem in front of you.</p>
+          </div>
+        </div>
+        <div class="trust-feat">
+          <div class="ic"><i data-lucide="lock"></i></div>
+          <div>
+            <h4>Confidential by default</h4>
+            <p>Sensitive case files, datasets, and diligence materials are handled with the discretion the work demands.</p>
+          </div>
+        </div>
+        <div class="trust-feat">
+          <div class="ic"><i data-lucide="clock"></i></div>
+          <div>
+            <h4>Built around your timeline</h4>
+            <p>Async or live, one case or an ongoing panel — engagement is shaped to fit how you actually work.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section class="cta">
+  <div class="wrap">
+    <div class="box">
+      <span class="eyebrow center" style="display:inline-flex;">Get started</span>
+      <h2 style="margin-top:16px;">Tell us what you need.<br>We'll connect you to the people who know.</h2>
+      <p>Whether you're training models, reviewing a case, or making an investment decision, the clinical judgment you're missing already exists. Let's put it to work.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="contact.html">Get access <i data-lucide="arrow-right"></i></a>
+        <a class="btn btn-ghost" href="work-with-us.html">See how we work together</a>
+      </div>
+      <p class="email-line">
+        Questions, or want to learn about the clinician network? Email <a href="mailto:daniel@vegulabs.com">daniel@vegulabs.com</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo">
+          <span class="mark"><i data-lucide="activity"></i></span>
+          Vegu&nbsp;Labs
+        </div>
+        <p>A verified network of EMTs and paramedics, bringing real-world clinical expertise to the organizations that need it — online.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Explore</h5>
+          <a href="#segments">Who we serve</a>
+          <a href="#how">How it works</a>
+          <a href="work-with-us.html">Work With Us</a>
+        </div>
+        <div class="foot-col">
+          <h5>Get in touch</h5>
+          <a href="contact.html">Organizations</a>
+          <a href="contact.html">EMTs &amp; paramedics</a>
+          <a href="mailto:daniel@vegulabs.com">daniel@vegulabs.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Vegu Labs. All rights reserved.</span>
+      <span>Verified clinical expertise, online.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Lucide icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  // Render icons
+  if (window.lucide) lucide.createIcons();
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Sticky nav shadow on scroll
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (window.scrollY > 8) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', function () {
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { mobileMenu.classList.remove('open'); });
+  });
+
+  // Reveal on scroll
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
